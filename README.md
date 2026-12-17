@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #  Linux for Cloud & DevOps Engineers
 
 ![linux](https://imgur.com/VpPW8PM.png)
@@ -79,3 +80,6 @@ All done? still not confident? repeat the steps!
 
 
 
+=======
+# docker
+>>>>>>> 6be3f3cb5e2a794f653ad5700a2cfd3f0583da45
