@@ -1,9 +1,2 @@
-## Git Commands Practiced
-
-- git init
-- git status
-- git add
-- git commit
-- git diff
-- git log
-- git check-ignore
+Learn Git basics, version control, and GitHub workflows.
+Learn Git fundamentals, repository management, and version control.
