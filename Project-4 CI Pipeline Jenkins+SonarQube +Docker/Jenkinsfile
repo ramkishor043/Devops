@@ -7,7 +7,7 @@ pipeline {
                 git branch: 'main',
                     url: 'https://github.com/ramkishor043/Devops'
 
-                dir('project08') {
+                dir('project 4') {
                     sh 'ls -la'
                 }
             }
@@ -15,7 +15,7 @@ pipeline {
 
         stage('Compile Java') {
             steps {
-                dir('project08') {
+                dir('project 4') {
                     sh '''
                         mkdir -p build/classes
                         javac -d build/classes src/Main.java
@@ -26,7 +26,7 @@ pipeline {
 
         stage('Trivy Filesystem Scan') {
             steps {
-                dir('project08') {
+                dir('project 4') {
                     sh 'trivy fs --scanners vuln,misconfig,secret .'
                 }
             }
@@ -34,7 +34,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                dir('project08') {
+                dir('project 4') {
                                          sh '''
                             sonar-scanner \
                         -Dsonar.projectKey=test \
@@ -50,8 +50,8 @@ pipeline {
 
         stage('Build Docker Image') {
     steps {
-        dir('project08') {
-            sh 'docker build -t project8:${BUILD_NUMBER} .'
+        dir('project 4') {
+            sh 'docker build -t project4:${BUILD_NUMBER} .'
         }
     }
 }
@@ -62,7 +62,7 @@ pipeline {
                     trivy image \
                       --severity HIGH,CRITICAL \
                       --exit-code 1 \
-                      project8:${BUILD_NUMBER}
+                      project4:${BUILD_NUMBER}
                 '''
             }
         }
@@ -70,11 +70,11 @@ pipeline {
 
     post {
         success {
-            echo 'Project 08 DevSecOps Pipeline SUCCESS!'
+            echo 'Project 4 DevSecOps Pipeline SUCCESS!'
         }
 
         failure {
-            echo 'Project 08 DevSecOps Pipeline FAILED!'
+            echo 'Project 4 DevSecOps Pipeline FAILED!'
             echo 'Check Jenkins Console Output.'
         }
 
