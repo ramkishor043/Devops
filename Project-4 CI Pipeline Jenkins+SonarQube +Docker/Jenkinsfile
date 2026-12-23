@@ -79,7 +79,7 @@ pipeline {
         }
 
         always {
-            echo 'Project 08 pipeline execution completed.'
+            echo 'Project 4 pipeline execution completed.'
         }
     }
 }
