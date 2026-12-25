@@ -1,0 +1,87 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ramkishor043/Devops'
+
+                dir('project5') {
+                    sh 'ls -la'
+                }
+            }
+        }
+
+        stage('Trivy Filesystem Scan') {
+            steps {
+                dir('project5') {
+                    sh 'trivy fs --scanners vuln,misconfig,secret .'
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('project5') {
+                    sh 'docker build -t project5:${BUILD_NUMBER} .'
+                }
+            }
+        }
+
+        stage('push to ecr') {
+            steps {
+                sh '''
+                    aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 253291597598.dkr.ecr.ap-south-1.amazonaws.com
+                    docker tag project9:${BUILD_NUMBER} 253291597598.dkr.ecr.ap-south-1.amazonaws.com/ecr:${BUILD_NUMBER}
+                    docker push 253291597598.dkr.ecr.ap-south-1.amazonaws.com/ecr:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Update Deployment file') {
+            environment {
+                GIT_REPO_NAME = "Devops"
+                GIT_EMAIL = "ramkishorsah88@gmail.com"
+                GIT_USER_NAME = "ramkishor043"
+                IMAGE_NAME = "ecr"
+                REPO_URL = "253291597598.dkr.ecr.ap-south-1.amazonaws.com/ecr"
+                FILE = "userdata.sh"
+            }
+
+            steps {
+                dir('project5') {
+                    withCredentials([string(credentialsId: 'git-tokan', variable: 'git_token')]) {
+                        sh '''
+                            git config user.email "${GIT_EMAIL}"
+                            git config user.name "${GIT_USER_NAME}"
+                            BUILD_NUMBER=${BUILD_NUMBER}
+                            echo $BUILD_NUMBER
+
+                            # push this image to your git hub
+                            sed -i "s#amazonaws.com/ecr:.*#amazonaws.com/ecr:${BUILD_NUMBER}#" userdata.sh
+                            git add .
+                            git commit -m "Image to version \${BUILD_NUMBER}"
+                            git push https://${git_token}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:main
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Project 5 DevSecOps Pipeline SUCCESS!'
+        }
+
+        failure {
+            echo 'Project 5 DevSecOps Pipeline FAILED!'
+            echo 'Check Jenkins Console Output.'
+        }
+
+        always {
+            echo 'Project 5 pipeline execution completed.'
+        }
+    }
+}

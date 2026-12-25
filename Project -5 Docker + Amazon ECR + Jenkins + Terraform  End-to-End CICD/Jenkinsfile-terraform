@@ -1,0 +1,24 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ramkishor043/Devops'
+            }
+        }
+
+        stage('Terraform Init and Apply') {
+            steps {
+                dir('project5') {
+                    sh '''
+                       terraform init
+                        terraform apply -auto-approve
+                    '''
+                }
+            }
+        }
+    }
+}
