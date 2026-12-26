@@ -2,6 +2,7 @@
 
 
 
+
 ![image](file:///C:/Users/Ram%20Kishor%20Sah/Downloads/Project%20Details%20Image.png)
 
 1. Launch an EC2 instance for Docker host
@@ -41,7 +42,7 @@ Manage Jenkins --> Configure system -->  Publish over SSH --> add Docker server 
 6. Create Jenkins job 
 
 A) Source Code Management  
- Repository : https://github.com/ramkishor043/Devops/CICD-GiT-Maven-Jenkins-Docker.git
+ Repository : (https://github.com/ramkishor043/Devops/tree/main/CICD-GiT-Maven-Jenkins-Docker/CICD-GiT-Maven-Jenkins-Docker)
  Branches to build : */main  
 
 B) Build
