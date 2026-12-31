@@ -1,0 +1,61 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout from Git') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ramkishor043/Devops'
+            }
+        }
+
+
+
+        stage('Compile') {
+            steps {
+                dir('project03') {
+                    sh 'mvn clean compile'
+                }
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                dir('project03') {
+                    sh 'mvn test'
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                dir('project03') {
+                    sh 'mvn clean package'
+                }
+            }
+        }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'project03/target/*.jar',
+                                 fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'CI Pipeline failed. Check Console Output.'
+        }
+
+        always {
+            echo 'CI Pipeline execution completed'
+        }
+    }
+}
