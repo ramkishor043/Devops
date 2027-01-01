@@ -1,0 +1,85 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/ramkishor043/Devops'
+
+                dir('project 4') {
+                    sh 'ls -la'
+                }
+            }
+        }
+
+        stage('Compile Java') {
+            steps {
+                dir('project 4') {
+                    sh '''
+                        mkdir -p build/classes
+                        javac -d build/classes src/Main.java
+                    '''
+                }
+            }
+        }
+
+        stage('Trivy Filesystem Scan') {
+            steps {
+                dir('project 4') {
+                    sh 'trivy fs --scanners vuln,misconfig,secret .'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                dir('project 4') {
+                                         sh '''
+                            sonar-scanner \
+                        -Dsonar.projectKey=test \
+                        -Dsonar.sources=. \
+                        -Dsonar.host.url=http://65.0.184.188:9000 \
+                        -Dsonar.login=sqp_dca420c56d9fad06830a6ca45528c511b010db52
+                        '''
+                }
+            }
+        }
+
+        
+
+        stage('Build Docker Image') {
+    steps {
+        dir('project 4') {
+            sh 'docker build -t project4:${BUILD_NUMBER} .'
+        }
+    }
+}
+
+        stage('Trivy Docker Image Scan') {
+            steps {
+                sh '''
+                    trivy image \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 1 \
+                      project4:${BUILD_NUMBER}
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Project 4 Devops Pipeline SUCCESS!'
+        }
+
+        failure {
+            echo 'Project 4 Devops Pipeline FAILED!'
+            echo 'Check Jenkins Console Output.'
+        }
+
+        always {
+            echo 'Project 4 pipeline execution completed.'
+        }
+    }
+}
