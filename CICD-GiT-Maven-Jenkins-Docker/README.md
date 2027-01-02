@@ -42,7 +42,7 @@ Manage Jenkins --> Configure system -->  Publish over SSH --> add Docker server 
 6. Create Jenkins job 
 
 A) Source Code Management  
- Repository : (https://github.com/ramkishor043/Devops/tree/main/CICD-GiT-Maven-Jenkins-Docker/CICD-GiT-Maven-Jenkins-Docker)
+ Repository : (https://github.com/ramkishor043/Devops/tree/main/CICD-GiT-Maven-Jenkins-Docker)
  Branches to build : */main  
 
 B) Build
